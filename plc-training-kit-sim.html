@@ -456,6 +456,79 @@ button.iorow span.d{color:#E4E4E7}
  :root:not([data-theme="light"]) .seg button[aria-pressed="true"]{background:var(--lime);color:#191A23}}
 @media (pointer:coarse){.iorow{min-height:44px}.seg button{min-height:44px}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* ---- training: pause, challenges, faults, timing chart, reference, quiz ---- */
+.phead .grow{flex:1 1 auto}
+#btnPause[aria-pressed="true"]{background:var(--lime);border-color:#191A23;color:#191A23}
+.pill.pause i{background:var(--color-sig-amber)}
+.chal{margin-bottom:var(--space-sm);padding:var(--space-md) var(--space-lg);border-radius:var(--radius-inner);background:var(--color-paper);border:var(--rule-hair) solid var(--color-edge);box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:var(--space-sm)}
+.chtop{display:flex;align-items:center;gap:var(--space-xs) var(--space-sm);flex-wrap:wrap}
+.chno{font-size:var(--text-sm);color:var(--color-muted);font-variant-numeric:tabular-nums}
+.chtop h3{font-size:var(--text-md);font-weight:500;margin-right:auto}
+button.ib{width:36px;min-height:36px;padding:0;border-radius:50%;font-size:var(--text-md)}
+.chal p{font-size:var(--text-ui);line-height:1.6;max-width:80ch}
+.chact{display:flex;flex-wrap:wrap;gap:var(--space-xs)}
+.chhint{color:var(--color-ink-2);border-left:3px solid var(--color-accent);padding-left:var(--space-sm)}
+.chres{border-radius:var(--radius-btn);padding:var(--space-sm) var(--space-md);border:var(--rule-hair) solid var(--color-edge);font-size:var(--text-ui);line-height:1.55}
+.chres.pass .sum{display:inline-block;background:var(--lime);color:#191A23;border-radius:6px;padding:0 var(--space-xs);font-weight:600}
+.chres.fail .sum,.chres.fail:not(:has(.sum)){color:var(--color-error);font-weight:600}
+.chres ul{list-style:none;margin:var(--space-xs) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--space-3xs);font-variant-numeric:tabular-nums}
+.chres li.ok{color:var(--color-ok)}.chres li.bad{color:var(--color-error)}
+.chres .cap{color:var(--color-muted);font-size:var(--text-sm);margin-top:var(--space-sm)}
+.chwave{display:block;width:100%;border-radius:12px;margin-top:var(--space-xs)}
+.chprog{display:flex;align-items:center;gap:var(--space-sm);margin-left:auto;font-size:var(--text-ui);font-variant-numeric:tabular-nums}
+.chprog .bar{width:160px;height:10px;border-radius:var(--radius-pill);border:var(--rule-hair) solid var(--color-edge);overflow:hidden;background:var(--color-paper)}
+.chprog .bar i{display:block;height:100%;background:var(--lime);transform-origin:left;transform:scaleX(0);transition:transform var(--dur-short) var(--ease-out)}
+.chlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-sm) var(--space-lg)}
+.chi{display:grid;grid-template-columns:32px minmax(0,1fr) auto auto;align-items:center;gap:var(--space-sm);padding:var(--space-xs) var(--space-sm) var(--space-xs) var(--space-lg);min-height:60px;border:var(--rule-hair) solid var(--color-edge);border-radius:var(--radius-btn);background:var(--color-card);color:var(--color-card-ink)}
+.chi .no{font-family:var(--font-code);font-size:var(--text-sm);color:var(--color-muted)}
+.chi .tt{display:flex;flex-direction:column;min-width:0}
+.chi b{font-weight:500;font-size:var(--text-ui);line-height:1.35}
+.chi small{font-size:var(--text-xs);color:var(--color-muted)}
+.chi .st{font-size:var(--text-xs);font-weight:600}
+.chi.done{background:var(--lime);color:#191A23}
+.chi.done small,.chi.done .no{color:#33343E}
+.chi.done button{background:#FFFFFF;color:#191A23;border-color:#191A23}
+.chi.act{box-shadow:var(--shadow-card)}
+@media (max-width:52rem){.chlist{grid-template-columns:minmax(0,1fr)}.chprog{margin-left:0}}
+.fault{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-xs);padding-top:var(--space-xs)}
+.fsel{display:flex;align-items:center;gap:var(--space-xs);font-size:var(--text-ui)}
+.fsel select{max-width:min(100%,19rem)}
+.mbox{display:inline-flex;flex-wrap:wrap;gap:var(--space-xs)}
+.mbox select{max-width:min(100%,19rem)}
+.fnote{flex-basis:100%;font-size:var(--text-sm);line-height:1.5}
+.fnote:empty{display:none}
+.fnote.ok{font-weight:600}.fnote.bad{color:#8A1C1F;font-weight:500}
+.trpanel{display:flex;flex-direction:column;gap:var(--space-xs);min-height:0}
+.trbar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-xs);font-size:var(--text-sm);color:#C9CAD1}
+.trbar button{min-height:32px;background:transparent;color:#F3F3F3;border-color:#6B6C75}
+.trbar button:hover{background:var(--lime);color:#191A23;border-color:var(--lime)}
+#trace{display:block;width:100%;border-radius:12px}
+.machrow .iopanel #pTr{flex:1 1 0;overflow:auto}
+.machrow .iopanel #pTr[hidden]{display:none}
+.refg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-xl)}
+.refc{min-width:0;padding:var(--space-lg) var(--space-lg) var(--space-md);border:var(--rule-hair) solid var(--color-edge);border-radius:var(--radius-panel);box-shadow:var(--shadow-card);background:var(--color-card);color:var(--color-card-ink)}
+.refc h3{font-size:var(--text-md);font-weight:500;margin-bottom:var(--space-sm)}
+.tw{overflow-x:auto}
+.rt{width:100%;border-collapse:collapse;font-size:var(--text-sm);line-height:1.5}
+.rt th,.rt td{text-align:left;vertical-align:top;padding:var(--space-xs) var(--space-sm);border-bottom:var(--rule-hair) solid var(--color-rule)}
+.rt th{font-weight:500;color:var(--color-muted)}
+.rt td:first-child{font-family:var(--font-code);font-weight:600}
+.rt code{white-space:nowrap}
+@media (max-width:60rem){.refg{grid-template-columns:minmax(0,1fr)}}
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md) var(--space-lg)}
+.qz{min-width:0;margin:0;padding:var(--space-md) var(--space-lg);border:var(--rule-hair) solid var(--color-edge);border-radius:var(--radius-btn);background:var(--color-card);color:var(--color-card-ink);display:flex;flex-direction:column;gap:var(--space-3xs)}
+.qz legend{float:left;width:100%;padding:0;margin-bottom:var(--space-xs);display:flex;gap:var(--space-sm);font-size:var(--text-ui);font-weight:500;line-height:1.5}
+.qz legend .n{font-family:var(--font-code);color:var(--color-muted);flex:none}
+.qz label{display:flex;align-items:baseline;gap:var(--space-xs);padding:var(--space-2xs) 0;font-size:var(--text-ui);line-height:1.5;cursor:pointer}
+.qz input{flex:none;accent-color:var(--color-accent)}
+.qz.ok{box-shadow:inset 5px 0 0 var(--color-ok)}
+.qz.bad{box-shadow:inset 5px 0 0 var(--color-error)}
+.qz .why{margin-top:var(--space-2xs);font-size:var(--text-sm);line-height:1.55;color:var(--color-ink-2)}
+.qbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm);margin-top:var(--space-lg)}
+.qs{font-weight:600;font-variant-numeric:tabular-nums}
+.qb{font-size:var(--text-sm);color:var(--color-muted)}
+@media (max-width:52rem){.quiz{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -472,7 +545,9 @@ button.iorow span.d{color:#E4E4E7}
     <nav aria-label="Main menu">
       <ul class="navlinks">
         <li><a href="#work">Workspace</a></li>
-        <li><a href="#langs">Languages</a></li>
+        <li><a href="#train">Challenges</a></li>
+        <li><a href="#ref">Reference</a></li>
+        <li><a href="#quiz">Quiz</a></li>
         <li><a href="#gx">GX Works2</a></li>
         <li><a href="#how">User guide</a></li>
       </ul>
@@ -559,6 +634,12 @@ button.iorow span.d{color:#E4E4E7}
             <label class="chk" title="Place parts straight on the conveyor, skipping the gripper, for programs without pick and place"><input type="checkbox" id="direct"> Skip gripper</label>
             <button id="resetSim">Reset</button>
           </div>
+          <div class="fault" role="group" aria-label="Faults for troubleshooting practice">
+            <label class="fsel">Fault <select id="fault"><option value="">None</option></select></label>
+            <button id="mystery">Mystery fault</button>
+            <span class="mbox" id="mysteryBox" hidden><select id="guess" aria-label="Which fault is it?"><option value="">Which fault is it?</option></select><button class="primary" id="guessBtn">Check</button></span>
+            <span class="fnote" id="faultNote" role="status"></span>
+          </div>
           <p class="hint3d" id="hint3d" hidden>Drag to orbit, right-drag or Shift-drag to pan, scroll or pinch to zoom in on any part, double-click to reset the view. The START and STOP buttons on the table can be pressed.</p>
         </section>
         <section class="panel dark iopanel" aria-label="I/O and Monitor">
@@ -566,6 +647,7 @@ button.iorow span.d{color:#E4E4E7}
             <div class="seg tabs" role="tablist" aria-label="I/O or Monitor">
               <button role="tab" id="tIO" aria-selected="true" aria-controls="pIO">I/O</button>
               <button role="tab" id="tMon" aria-selected="false" aria-controls="pMon" tabindex="-1">Monitor</button>
+              <button role="tab" id="tTr" aria-selected="false" aria-controls="pTr" tabindex="-1">Trace</button>
             </div>
             <span class="phint" id="ioHint">Hold X0 or X1 to press the button</span>
           </div>
@@ -576,6 +658,10 @@ button.iorow span.d{color:#E4E4E7}
           <div id="pMon" role="tabpanel" aria-labelledby="tMon" class="inner" hidden>
             <p class="monnote" id="monNote" hidden>The PLC is in STOP. Values shown are the last ones before it stopped.</p>
             <div class="scroll" tabindex="0" role="region" aria-label="Device values in the program"><table class="watch" id="watchT"><thead><tr><th scope="col">Device</th><th scope="col">Type</th><th scope="col">Value</th></tr></thead><tbody id="watch"></tbody></table></div>
+          </div>
+          <div id="pTr" role="tabpanel" aria-labelledby="tTr" class="trpanel" hidden>
+            <div class="trbar"><span>Timing chart, last 10 s</span><button id="trClr">Clear</button></div>
+            <canvas id="trace" role="img" aria-label="Timing chart of inputs X0 to X7 and outputs Y0 to Y7 over the last 10 seconds"></canvas>
           </div>
         </section>
       </div>
@@ -594,6 +680,29 @@ button.iorow span.d{color:#E4E4E7}
           <select id="ex" aria-label="Exercise or program"></select>
           <button class="primary" id="btnRun" title="Ctrl+Enter"><svg class="icon" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>Run</button>
           <button class="stop" id="btnStop"><svg class="icon" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" fill="currentColor"/></svg>Stop</button>
+          <button id="btnPause" aria-pressed="false" title="Freeze the scan and the machine" disabled><svg class="icon" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/></svg>Pause</button>
+          <button id="btnStep" title="Run one 10 ms scan while paused" disabled><svg class="icon" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l7 5-7 5zM11 3h2v10h-2z" fill="currentColor"/></svg>Step</button>
+          <span class="grow"></span>
+          <button id="projSave" title="Save the LD, IL, ST, SFC and FBD programs in one file">Save project</button>
+          <button id="projOpen" title="Open a project file saved from this page">Open project</button>
+          <input type="file" id="projIn" accept=".json,application/json" hidden>
+        </div>
+        <div class="chal" id="chal" hidden aria-labelledby="chTitle" role="region">
+          <div class="chtop">
+            <span class="chno" id="chNo"></span>
+            <h3 id="chTitle"></h3>
+            <button class="ib" id="chPrev" aria-label="Previous challenge">&larr;</button>
+            <button class="ib" id="chNext" aria-label="Next challenge">&rarr;</button>
+            <button class="ib" id="chClose" aria-label="Close the challenge">&times;</button>
+          </div>
+          <p id="chGoal"></p>
+          <div class="chact">
+            <button class="primary" id="chCheck">Check my program</button>
+            <button id="chHintBtn">Hint</button>
+            <button id="chSol">Load the answer</button>
+          </div>
+          <p class="chhint" id="chHint" hidden></p>
+          <div class="chres" id="chRes" hidden aria-live="polite"></div>
         </div>
         <div class="brief" id="brief" hidden>
           <p id="briefGoal"></p>
@@ -685,6 +794,15 @@ button.iorow span.d{color:#E4E4E7}
     </div>
   </section>
 
+  <section class="block" id="train" aria-labelledby="hTrain">
+    <div class="shead">
+      <h2 id="hTrain"><span class="hl">Challenges</span></h2>
+      <p>Sixteen graded tasks from a single contact to finding a fault. Write the program in any language; the checker drives the inputs and grades the outputs.</p>
+      <div class="chprog"><span id="chProg">0 of 16 passed</span><span class="bar" aria-hidden="true"><i id="chBar"></i></span></div>
+    </div>
+    <ol class="chlist" id="chList"></ol>
+  </section>
+
   <section class="block" id="langs" aria-labelledby="hLangs">
     <div class="shead">
       <h2 id="hLangs"><span class="hl">Languages</span></h2>
@@ -774,6 +892,96 @@ button.iorow span.d{color:#E4E4E7}
     </div>
   </section>
 
+  <section class="block" id="ref" aria-labelledby="hRef">
+    <div class="shead">
+      <h2 id="hRef"><span class="hl">Reference</span></h2>
+      <p>Everything the editors understand, with a short example of each.</p>
+    </div>
+    <div class="refg">
+      <section class="refc">
+        <h3>Ladder and MELSEC IL (FX)</h3>
+        <div class="tw" tabindex="0" role="region" aria-label="Ladder instructions"><table class="rt">
+          <thead><tr><th scope="col">Instruction</th><th scope="col">Does</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><td>LD LDI</td><td>Start a rung with an NO or NC contact</td><td><code>LD X0</code></td></tr>
+            <tr><td>AND ANI</td><td>Contact in series</td><td><code>ANI X1</code></td></tr>
+            <tr><td>OR ORI</td><td>Contact in parallel</td><td><code>OR M0</code></td></tr>
+            <tr><td>LDP LDF</td><td>True for one scan on the rising or falling edge</td><td><code>LDP X0</code></td></tr>
+            <tr><td>ANB ORB MPS MRD MPP</td><td>Join blocks, branch the output side (IL only)</td><td><code>ORB</code></td></tr>
+            <tr><td>LD= LD&lt;&gt; LD&gt; LD&lt; LD&gt;= LD&lt;=</td><td>Compare two words (also AND and OR forms)</td><td><code>LD&gt;= D0 K3</code></td></tr>
+            <tr><td>OUT</td><td>Coil, timer or counter</td><td><code>OUT Y0</code> <code>OUT T0 K30</code></td></tr>
+            <tr><td>SET RST</td><td>Latch and unlatch; RST also clears T C D</td><td><code>SET Y7</code></td></tr>
+            <tr><td>PLS PLF</td><td>One-scan pulse on the rising or falling edge</td><td><code>PLS M1</code></td></tr>
+            <tr><td>ALT ALTP</td><td>Toggle a bit</td><td><code>ALTP Y0</code></td></tr>
+            <tr><td>MOV(P)</td><td>Copy a value</td><td><code>MOV K5 D0</code></td></tr>
+            <tr><td>INC(P) DEC(P)</td><td>Add or subtract 1</td><td><code>INCP D0</code></td></tr>
+            <tr><td>ADD SUB(P)</td><td>S1 + S2 or S1 − S2 into D</td><td><code>ADDP D0 K1 D0</code></td></tr>
+            <tr><td>MUL DIV(P)</td><td>Result in D and D+1 (DIV: quotient, remainder)</td><td><code>MUL D0 K2 D10</code></td></tr>
+            <tr><td>ZRST(P)</td><td>Reset a range of Y M T C or D</td><td><code>ZRST M0 M20</code></td></tr>
+          </tbody></table></div>
+      </section>
+      <section class="refc">
+        <h3>Devices and special relays</h3>
+        <div class="tw" tabindex="0" role="region" aria-label="Devices"><table class="rt">
+          <thead><tr><th scope="col">Device</th><th scope="col">Range</th><th scope="col">Notes</th></tr></thead>
+          <tbody>
+            <tr><td>X Y</td><td>X0–X7, Y0–Y7 on this kit</td><td>Numbered in octal: X7 is followed by X10</td></tr>
+            <tr><td>M</td><td>M0–M7999</td><td>Internal relays</td></tr>
+            <tr><td>T</td><td>T0–T199 100 ms, T200–T245 10 ms</td><td><code>OUT T0 K30</code> is 3 s</td></tr>
+            <tr><td>C</td><td>C0–C255</td><td>Counts rising edges; clear with <code>RST C0</code></td></tr>
+            <tr><td>D</td><td>D0–D7999</td><td>16-bit data registers</td></tr>
+            <tr><td>K H</td><td>K-32768 to K32767, H0–HFFFF</td><td>Decimal and hexadecimal constants</td></tr>
+            <tr><td>M8000</td><td>ON in RUN</td><td>M8001 is the opposite</td></tr>
+            <tr><td>M8002</td><td>ON for the first scan</td><td>Initialise data here</td></tr>
+            <tr><td>M8012 M8013</td><td>0.1 s and 1 s clocks</td><td>Half the period ON, half OFF</td></tr>
+          </tbody></table></div>
+      </section>
+      <section class="refc">
+        <h3>Structured Text (ST)</h3>
+        <div class="tw" tabindex="0" role="region" aria-label="Structured Text"><table class="rt">
+          <thead><tr><th scope="col">Item</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><td>Assignment</td><td><code>Y7 := Run AND NOT X1;</code></td></tr>
+            <tr><td>Variables</td><td><code>VAR Run : BOOL; n : INT := 0; END_VAR</code></td></tr>
+            <tr><td>IF</td><td><code>IF X2 THEN Y1 := TRUE; ELSIF … ELSE … END_IF</code></td></tr>
+            <tr><td>CASE</td><td><code>CASE Step OF 0: … 1, 2: … END_CASE</code></td></tr>
+            <tr><td>Timers</td><td><code>t1(IN := Run, PT := T#3S); Y0 := t1.Q;</code> TON TOF TP</td></tr>
+            <tr><td>Counter</td><td><code>c1(CU := X3, RESET := X1, PV := 5);</code> CTU</td></tr>
+            <tr><td>Edges and latches</td><td><code>R_TRIG F_TRIG SR RS</code></td></tr>
+            <tr><td>I/O names</td><td><code>X0</code> or <code>%IX0.0</code>, <code>Y0</code> or <code>%QX0.0</code></td></tr>
+            <tr><td>Operators</td><td><code>AND OR XOR NOT = &lt;&gt; &lt; &gt; + - * / MOD</code></td></tr>
+          </tbody></table></div>
+      </section>
+      <section class="refc">
+        <h3>SFC, FBD and the other IL dialects</h3>
+        <div class="tw" tabindex="0" role="region" aria-label="SFC, FBD and IL dialects"><table class="rt">
+          <thead><tr><th scope="col">Item</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><td>SFC actions</td><td><code>N</code> while the step is active, <code>S</code> set, <code>R</code> reset</td></tr>
+            <tr><td>SFC transition</td><td><code>X2 AND NOT X1</code>, <code>Lift.T &gt;= T#600MS</code></td></tr>
+            <tr><td>SFC parallel</td><td>Several start steps run side by side</td></tr>
+            <tr><td>FBD blocks</td><td>AND OR XOR NOT, SR RS, R_TRIG F_TRIG, TON TOF TP, CTU, GT LT EQ</td></tr>
+            <tr><td>Siemens STL</td><td><code>A I0.0</code> <code>AN I0.1</code> <code>= Q0.7</code> <code>S</code> <code>R</code></td></tr>
+            <tr><td>Allen-Bradley</td><td><code>XIC(I:0/0) XIO(I:0/1) OTE(O:0/7)</code> OTL OTU TON CTU</td></tr>
+          </tbody></table></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="block" id="quiz" aria-labelledby="hQuiz">
+    <div class="shead">
+      <h2 id="hQuiz"><span class="hl">Quiz</span></h2>
+      <p>Fourteen questions on scans, contacts, timers, wiring and troubleshooting. Answer, then check to see why.</p>
+    </div>
+    <form class="quiz" id="quizF" onsubmit="return false"></form>
+    <div class="qbar">
+      <button class="primary" id="quizCheck">Check answers</button>
+      <button id="quizReset">Start again</button>
+      <span class="qs" id="quizScore" role="status"></span>
+      <span class="qb" id="quizBest"></span>
+    </div>
+  </section>
+
   <section class="block" id="how" aria-labelledby="hHow">
     <div class="shead">
       <h2 id="hHow"><span class="hl">User guide</span></h2>
@@ -813,10 +1021,10 @@ button.iorow span.d{color:#E4E4E7}
             <ul>
               <li>Contacts <code>LD LDI LDP LDF</code> <code>AND ANI ANDP ANDF</code> <code>OR ORI ORP ORF</code></li>
               <li>Compare <code>LD= LD&lt;&gt; LD&gt; LD&lt; LD&gt;= LD&lt;=</code> with AND and OR forms</li>
-              <li>Output <code>OUT SET RST PLS PLF</code></li>
+              <li>Output <code>OUT SET RST PLS PLF ALT</code></li>
               <li>Timers <code>OUT T0 K20</code> (T0 to T199 at 100 ms, T200 to T245 at 10 ms)</li>
               <li>Counters <code>OUT C0 K5</code>, reset with <code>RST C0</code></li>
-              <li>Data <code>MOV(P) INC(P) DEC(P)</code> on D0 to D7999</li>
+              <li>Data <code>MOV(P) INC(P) DEC(P) ADD SUB MUL DIV(P)</code> on D0 to D7999, <code>ZRST</code> and <code>ALT(P)</code></li>
               <li>Special relays <code>M8000</code> RUN, <code>M8002</code> first scan, <code>M8012</code> 0.1 s, <code>M8013</code> 1 s</li>
             </ul>
           </div>
@@ -831,6 +1039,21 @@ button.iorow span.d{color:#E4E4E7}
               <li>The 3D view needs an internet connection the first time</li>
             </ul>
           </div>
+        </div>
+      </details>
+      <details>
+        <summary><span class="n">06</span><h3>Debugging: pause, step and the timing chart</h3><span class="pm" aria-hidden="true"></span></summary>
+        <div class="body">
+          <p>While the program runs, press <b>Pause</b> to freeze the scan and the machine, then <b>Step</b> to run one 10 ms scan at a time and watch the Ladder monitor change. <b>Resume</b> carries on.</p>
+          <p>The <b>Trace</b> tab beside the machine draws X0 to X7 and Y0 to Y7 over the last 10 seconds, like a logic analyser. Use it to see the order and timing of signals, and which output came on too early or too late.</p>
+        </div>
+      </details>
+      <details>
+        <summary><span class="n">07</span><h3>Challenges, faults and saving your work</h3><span class="pm" aria-hidden="true"></span></summary>
+        <div class="body">
+          <p>Open a challenge from the Challenges section. Its goal appears in the Program panel. Write the program in any language and press <b>Check my program</b>: the checker presses the buttons and moves the sensors on a fixed time line, then marks each expected output and draws the test as a timing chart. Machine challenges are graded live on the machine.</p>
+          <p>Under the machine you can switch on a <b>Fault</b>, such as a dead sensor, a cylinder without air or a broken STOP wire, to see how your program behaves. <b>Mystery fault</b> hides which one it is, for troubleshooting practice.</p>
+          <p><b>Save project</b> writes all five programs to one file that <b>Open project</b> reads back on any computer. Programs are also kept in this browser automatically.</p>
         </div>
       </details>
     </div>
@@ -880,6 +1103,9 @@ button.iorow span.d{color:#E4E4E7}
 /* ================= Shared state & helpers ================= */
 const $=id=>document.getElementById(id);
 const SCAN=10;
+// pause / single scan, and the timing chart ring buffer (one 16-bit sample of X0-X7, Y0-Y7 per scan, 10 s)
+let paused=false,stepReq=0;
+const TR={n:1000,buf:new Uint16Array(1000),i:0,len:0};
 let lang='LD';            // 'LD' (ladder) | 'ST'
 let source='sim';         // 'sim' = program in this page, 'bridge' = GX Simulator2 / PLC via gx_bridge.py
 let running=false,plcErr=false,plcTime=0,scanCount=0;
@@ -1335,7 +1561,7 @@ const G={W:900,H:500,beltY:360,bx0:200,bx1:720,pw:44,ph:34,
   // aliases kept for older renderers
   photoX:114};
 const sim={parts:[],cyl:0,slide:0,grip:0,kick:0,held:null,belt:0,motorA:0,Y:Array(8).fill(false),btn:{X0:false,X1:false},
-  auto:true,direct:false,feedT:2600,jam:false,stats:{ok:0,ng:0,drop:0},nextId:1};
+  auto:true,direct:false,feedT:2600,jam:false,fault:'',stats:{ok:0,ng:0,drop:0},nextId:1};
 // Y4 grip, Y5 slide (left/right), Y6 up/down, Y3 kicker, Y7 conveyor
 // cylinders accelerate off the end cap and cushion into the far one: smoothstep on the stroke, same stroke time
 const ez=v=>v*v*(3-2*v);
@@ -1353,11 +1579,14 @@ function spawn(metal,manual){
 }
 function simInputs(){
   const onBelt=p=>p.st==='belt'||(p.st==='held'&&p.y>G.beltY-6&&p.x>G.bx0);
-  return {
+  const r={
     X0:sim.btn.X0,X1:sim.btn.X1,
     X2:sim.parts.some(p=>p.st==='jig'||(p.st==='held'&&p.y>G.beltY-6&&Math.abs(p.x-G.jig.x)<24)),
     X3:sim.parts.some(p=>onBelt(p)&&p.metal&&Math.abs(p.x-G.x3)<22),
     X4:false,X5:false,X6:false,X7:false};
+  // injected faults (troubleshooting practice)
+  const f=sim.fault;if(f==='x2on')r.X2=true;else if(f==='x2off')r.X2=false;else if(f==='x3off')r.X3=false;else if(f==='x1wire')r.X1=false;
+  return r;
 }
 function result(p,where){
   if(where==='floor'){sim.stats.drop++;toast('A part dropped off the conveyor','bad');return}
@@ -1366,9 +1595,11 @@ function result(p,where){
   else{sim.stats.ng++;toast(where==='bin'?'Wrong sort: a plastic part was kicked into the bin':'Wrong sort: a metal part reached the end of the conveyor','bad')}
 }
 function simStep(dt,Y){
-  sim.Y=Y;const s=dt/1000;
+  sim.Y=Y;const s=dt/1000,f=sim.fault;
+  // the valves get Y, but a fault can stop the actuator from following it
+  if(f){Y=Y.slice();if(f==='y3stuck')Y[3]=false;else if(f==='y5air')Y[5]=false;else if(f==='y7trip')Y[7]=false}
   const mv=(v,on,T)=>Math.min(1,Math.max(0,v+(on?1:-1)*s/T));
-  sim.cyl=mv(sim.cyl,Y[6],0.45);sim.slide=mv(sim.slide,Y[5],0.6);sim.kick=mv(sim.kick,Y[3],0.18);
+  sim.cyl=mv(sim.cyl,Y[6],f==='y6slow'?1.8:0.45);sim.slide=mv(sim.slide,Y[5],0.6);sim.kick=mv(sim.kick,Y[3],0.18);
   const pg=sim.grip;sim.grip=mv(sim.grip,Y[4],0.2);
   const X=cX(),F=fB(),w=gW();
   if(!sim.held&&pg<0.9&&sim.grip>=0.9){
@@ -1377,6 +1608,7 @@ function simStep(dt,Y){
   }
   if(sim.held){
     if(sim.grip<0.6){sim.held.st='fall';sim.held.vy=0;sim.held.vx=0;sim.held=null}
+    else if(f==='y4weak'&&sim.slide>0.45&&sim.slide<0.55&&sim.cyl<0.3){sim.held.st='fall';sim.held.vy=0;sim.held.vx=0;sim.held=null}
     else{sim.held.x=X;sim.held.y=F+8}
   }
   sim.jam=false;
@@ -1471,7 +1703,7 @@ const isWordDev=d=>'KDTC'.includes(d.t);
 const gxDev=s=>{const m=/^([XY])([0-7]+)$/.exec(s);return m?m[1]+m[2].padStart(3,'0'):s};
 const CONTACT_OPS={LD:['NO',0],AND:['NO',0],OR:['NO',1],LDI:['NC',0],ANI:['NC',0],ORI:['NC',1],LDP:['P',0],ANDP:['P',0],ORP:['P',1],LDF:['F',0],ANDF:['F',0],ORF:['F',1]};
 const CMP_RE=/^(LD|AND|OR)(=|<>|>=|<=|>|<)$/;
-const OUT_OPS=new Set(['OUT','SET','RST','PLS','PLF','MOV','MOVP','INC','INCP','DEC','DECP']);
+const OUT_OPS=new Set(['OUT','SET','RST','PLS','PLF','MOV','MOVP','INC','INCP','DEC','DECP','ADD','ADDP','SUB','SUBP','MUL','MULP','DIV','DIVP','ZRST','ZRSTP','ALT','ALTP']);
 function parseCmd(text,def){
   const tk=String(text).trim().toUpperCase().replace(/,/g,' ').split(/\s+/).filter(Boolean);
   if(!tk.length)return null;
@@ -1504,6 +1736,14 @@ function parseCmd(text,def){
       case 'SET':case 'PLS':case 'PLF':need(1);if(!(ds[0].t==='Y'||ds[0].t==='M'))throw `${op} works with Y M`;wr(ds[0]);break;
       case 'RST':need(1);if(!'YMTCD'.includes(ds[0].t))throw 'RST works with Y M T C D';wr(ds[0]);break;
       case 'MOV':case 'MOVP':need(2);if(!isWordDev(ds[0]))throw 'The source must be K H D T C';if(ds[1].t!=='D')throw 'The MOV destination must be D';break;
+      case 'ADD':case 'ADDP':case 'SUB':case 'SUBP':case 'MUL':case 'MULP':case 'DIV':case 'DIVP':
+        if(ds.length!==3)throw `${op} takes two sources and a destination, for example ${op} D0 K1 D2`;
+        if(!isWordDev(ds[0])||!isWordDev(ds[1]))throw 'The sources must be K H D T C';
+        if(ds[2].t!=='D')throw `The ${op} destination must be D`;
+        if(/^(MUL|DIV)/.test(op)&&ds[2].n>=DEV_LIM.D-1)throw `${op} also writes ${ds[2].s.replace(/\d+$/,'')}${ds[2].n+1}, which is out of range`;
+        break;
+      case 'ZRST':case 'ZRSTP':need(2);if(ds[0].t!==ds[1].t||!'YMTCD'.includes(ds[0].t))throw 'ZRST takes a range of the same device, for example ZRST M0 M10';if(ds[1].n<ds[0].n)throw 'The second device must be the higher one';wr(ds[1]);break;
+      case 'ALT':case 'ALTP':need(1);if(!(ds[0].t==='Y'||ds[0].t==='M'))throw `${op} works with Y M`;wr(ds[0]);break;
       default:need(1);if(ds[0].t!=='D')throw `${op} works with D`;
     }
     return {kind:'o',el:{t:op,args:ds.map(d=>d.s)}};
@@ -1666,6 +1906,16 @@ function execOut(o,pw){
     case 'INCP':if(pw&&!o.prev)LM.D[d.n]++;break;
     case 'DEC':if(pw)LM.D[d.n]--;break;
     case 'DECP':if(pw&&!o.prev)LM.D[d.n]--;break;
+    case 'ADD':case 'ADDP':case 'SUB':case 'SUBP':case 'MUL':case 'MULP':case 'DIV':case 'DIVP':{
+      if(!pw||(o.t.endsWith('P')&&o.prev))break;
+      const a=getWord(d),b=getWord(o.ds[1]),D=o.ds[2].n,k=o.t.slice(0,3);
+      if(k==='ADD')LM.D[D]=a+b;else if(k==='SUB')LM.D[D]=a-b;
+      else if(k==='MUL'){const v=a*b;LM.D[D]=v;LM.D[D+1]=v>>16}   // 32-bit result in D and D+1, as on the FX
+      else{if(b===0)throw `DIV by zero (${o.ds[1].s} is 0)`;LM.D[D]=Math.trunc(a/b);LM.D[D+1]=a%b}   // quotient in D, remainder in D+1
+      break}
+    case 'ZRST':case 'ZRSTP':if(pw&&!(o.t==='ZRSTP'&&o.prev))for(let n=d.n;n<=o.ds[1].n;n++){const x={t:d.t,n};if(d.t==='T'){LM.Tacc[n]=0;LM.Ton[n]=0}else if(d.t==='C'){LM.Ccv[n]=0;LM.Con[n]=0}else if(d.t==='D')LM.D[n]=0;else if(!(d.t==='M'&&n>=8000))setBit(x,0)}break;
+    case 'ALT':if(pw)setBit(d,!getBit(d));break;
+    case 'ALTP':if(pw&&!o.prev)setBit(d,!getBit(d));break;
   }
   o.prev=pw;o.pw=pw;
 }
@@ -1683,6 +1933,9 @@ function stepsOf(ins){
   if(CMP_RE.test(op))return 5;
   if(op==='OUT')return /^[TC]/.test(ins[1])?3:1;
   if(op==='MOV'||op==='MOVP')return 5;
+  if(/^(ADD|SUB|MUL|DIV)P?$/.test(op))return 7;
+  if(/^ZRSTP?$/.test(op))return 5;
+  if(/^ALTP?$/.test(op))return 3;
   if(/^(INC|DEC)/.test(op))return 3;
   if(op==='PLS'||op==='PLF')return 2;
   return 1;
@@ -2100,7 +2353,7 @@ function renderLad(){
         s+=`<rect x="${bx}" y="${y-11}" width="${bw}" height="22" fill="${on?'var(--mon-soft)':'var(--code-bg)'}" ${S}/>`;
         s+=`<line x1="${bx+5}" y1="${y-11}" x2="${bx+5}" y2="${y+11}" stroke="var(--ink)" stroke-width="1"/><line x1="${bx+bw-5}" y1="${y-11}" x2="${bx+bw-5}" y2="${y+11}" stroke="var(--ink)" stroke-width="1"/>`;
         s+=`<text x="${m}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--f-code)" fill="var(--ink)">${svgEsc(o.t)} <tspan fill="var(--ink)">${svgEsc(o.args.join(' '))}</tspan></text>`;
-        if(mon&&o.t.startsWith('MOV')||mon&&/^(INC|DEC)/.test(o.t)){const d=parseDev(o.args[o.args.length-1]);s+=`<text x="${m}" y="${y+24}" text-anchor="middle" font-size="10" font-family="var(--f-code)" fill="var(--mon)">${d.s} = ${getWord(d)}</text>`}
+        if(mon&&/^(MOV|INC|DEC|ADD|SUB|MUL|DIV)/.test(o.t)){const d=parseDev(o.args[o.args.length-1]);s+=`<text x="${m}" y="${y+24}" text-anchor="middle" font-size="10" font-family="var(--f-code)" fill="var(--mon)">${d.s} = ${getWord(d)}</text>`}
       }
     }
     for(let c=0;c<C;c++)if(LAD.orphans.has(r+','+c)&&row.c[c])s+=`<rect x="${cellX(c)+2}" y="${r*RH+5}" width="${CW-4}" height="${RH-10}" fill="none" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
@@ -2153,7 +2406,7 @@ function openPop(prefill,def){
   popHint.className='h';popHint.innerHTML=POP_HINT;
   pop.hidden=false;popIn.value=prefill||'';popIn.focus();popIn.setSelectionRange(popIn.value.length,popIn.value.length);showDevHint();
 }
-const POP_HINT='e.g. <b>LD X0</b>, <b>ANI X1</b>, <b>OR M0</b>, <b>OUT Y3</b>, <b>OUT T0 K20</b>, <b>SET M10</b>, <b>MOV K5 D0</b>, <b>LD= D0 K5</b>';
+const POP_HINT='e.g. <b>LD X0</b>, <b>ANI X1</b>, <b>OR M0</b>, <b>OUT Y3</b>, <b>OUT T0 K20</b>, <b>SET M10</b>, <b>MOV K5 D0</b>, <b>ADD D0 K1 D0</b>, <b>ALTP Y0</b>, <b>LD= D0 K5</b>';
 const IOD=Object.fromEntries([...IO_X,...IO_Y].map(d=>[d.n,d.d]));
 function showDevHint(){const m=popIn.value.toUpperCase().match(/\b[XY][0-7]\b/g);popHint.className='h';if(m){const d=m[m.length-1];popHint.innerHTML=`<b>${d}</b> is wired to ${IOD[d]}`}else popHint.innerHTML=POP_HINT}
 popIn.addEventListener('input',showDevHint);
@@ -2316,8 +2569,8 @@ let lastUI='';
 function updateUI(){
   for(const x of IO_X)ioEls[x.n].classList.toggle('on',!!lastIn[x.n]);
   IO_Y.forEach((y,i)=>ioEls[y.n].classList.toggle('on',!!sim.Y[i]));
-  const st=source==='bridge'?'link':plcErr&&!running?'err':running?'run':'stop';
-  if(st!==lastUI){$('pill').className='pill'+(st==='stop'?'':' '+st);$('pillTxt').textContent={link:'LINK · GX',err:'ERROR',run:'RUN',stop:'STOP'}[st];lastUI=st}
+  const st=source==='bridge'?'link':plcErr&&!running?'err':running?(paused?'pause':'run'):'stop';
+  if(st!==lastUI){$('pill').className='pill'+(st==='stop'?'':' '+st);$('pillTxt').textContent={link:'LINK · GX',err:'ERROR',run:'RUN',pause:'PAUSE',stop:'STOP'}[st];lastUI=st}
   $('scanInfo').textContent=source==='bridge'?'Controlled by GX Simulator2 / PLC':`scan ${scanCount.toLocaleString()} · ${(plcTime/1000).toFixed(1)} s`;
   $('sOk').textContent=sim.stats.ok;$('sNg').textContent=sim.stats.ng;$('sDrop').textContent=sim.stats.drop;
 }
@@ -2977,6 +3230,7 @@ function failGraphic(msg,ref){
   if(lang==='SFC')sfcErrToSel(ref);else fbdErrToSel(ref);
 }
 function startPLC(quiet){
+  paused=false;stepReq=0;
   if(source==='bridge'){toast('GX Works2 is controlling the machine through the Bridge. Disconnect before running a program in the page','warn');return false}
   errLine=null;
   if(lang==='LD'){
@@ -3012,7 +3266,7 @@ function startPLC(quiet){
   renderWatch(true);return true;
 }
 function stopPLC(silent){
-  running=false;
+  running=false;paused=false;stepReq=0;
   if(stRt)for(const y of IO_Y)stRt.mem[y.n]=false;
   LM.Y.fill(0);
   if(!silent&&!plcErr)setConsole('info','PLC stopped (STOP). All outputs are off');
@@ -3036,6 +3290,8 @@ function tick(dt){
     plcTime+=dt;scanCount++;
   }
   simStep(dt,Y);
+  let m=0;for(let i=0;i<8;i++){if(lastIn['X'+i])m|=1<<i;if(Y[i])m|=1<<(8+i)}
+  TR.buf[TR.i]=m;TR.i=(TR.i+1)%TR.n;if(TR.len<TR.n)TR.len++;
 }
 /* ---- language switch & examples ---- */
 const exSel=$('ex');
@@ -3722,11 +3978,361 @@ document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',(
 let artRun=null;
 const _uiExtra=uiExtra;
 uiExtra=function(){_uiExtra();if(running!==artRun){artRun=running;document.body.classList.toggle('is-run',!!running)}};
+/* ================= Training: pause and single scan, timing chart, graded challenges, faults, project file, quiz ================= */
+
+/* ---- pause / step one scan ---- */
+function syncPauseUI(){
+  const b=$('btnPause');if((b.getAttribute('aria-pressed')==='true')!==paused){b.setAttribute('aria-pressed',paused);b.lastChild.textContent=paused?'Resume':'Pause'}
+  $('btnStep').disabled=!(paused&&running);b.disabled=!running;
+}
+function setPause(v){
+  paused=!!v&&running;stepReq=0;syncPauseUI();
+  if(paused)setConsole('info',`Paused at scan ${scanCount.toLocaleString()}. Press “Step” to run one ${SCAN} ms scan, or Resume`);
+  else if(running)setConsole('ok','RUN');
+}
+$('btnPause').addEventListener('click',()=>{if(!running){toast('Press Run first, then Pause','warn');return}setPause(!paused)});
+$('btnStep').addEventListener('click',()=>{if(paused&&running){stepReq++;setTimeout(()=>setConsole('info',`Paused at scan ${scanCount.toLocaleString()} · ${(plcTime/1000).toFixed(2)} s`),30)}});
+
+/* ---- timing chart: X0-X7 and Y0-Y7, last 10 s ---- */
+const SIGS=[...IO_X.map(x=>x.n),...IO_Y.map(y=>y.n)];
+function drawWaves(cv,rows,len,get,opt={}){
+  // rows: [{n:'X0',on:color}], get(row,i) -> 0/1 for sample i (0 = oldest), len samples of SCAN ms
+  const dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth||300,rh=opt.rh||22,H=rows.length*rh+22;
+  cv.style.height=H+'px';if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  const bg=opt.bg||'#191A23',fg=opt.fg||'#C9CAD1',grid=opt.grid||'#33343E',L=34,PW=W-L-6;
+  x.fillStyle=bg;x.fillRect(0,0,W,H);
+  const secs=len*SCAN/1000;
+  x.font='11px "IBM Plex Mono", monospace';x.textBaseline='middle';
+  // time grid, one line per second
+  x.strokeStyle=grid;x.lineWidth=1;x.fillStyle=fg;x.textAlign='center';
+  const lab=PW/secs<46?(PW/secs<24?5:2):1;
+  for(let s=0;s<=secs+1e-6;s++){const gx=L+PW*s/secs;x.beginPath();x.moveTo(gx+.5,0);x.lineTo(gx+.5,H-18);x.stroke();const v=Math.round(opt.t0!=null?opt.t0+s:s-secs);if(v%lab===0)x.fillText(v+' s',Math.min(W-16,Math.max(L+12,gx)),H-8)}
+  x.textAlign='left';
+  rows.forEach((r,k)=>{
+    const y0=k*rh+4,hi=y0+3,lo=y0+rh-5;
+    x.fillStyle=fg;x.fillText(r.n,4,y0+rh/2-1);
+    x.strokeStyle=r.on;x.lineWidth=1.6;x.beginPath();
+    let prev=-1;
+    for(let i=0;i<len;i++){const v=get(r,i),px=L+PW*i/len,py=v?hi:lo;if(i===0)x.moveTo(px,py);else if(v!==prev){x.lineTo(px,prev?hi:lo);x.lineTo(px,py)}prev=v}
+    x.lineTo(L+PW,prev?hi:lo);x.stroke();
+    // fill the high parts lightly so ON reads at a glance
+    x.fillStyle=r.on+'33';let st=-1;
+    for(let i=0;i<=len;i++){const v=i<len?get(r,i):0;if(v&&st<0)st=i;if(!v&&st>=0){x.fillRect(L+PW*st/len,hi,PW*(i-st)/len,lo-hi);st=-1}}
+  });
+  // check marks on top: lime for a passed check, red and wider for a failed one
+  (opt.marks||[]).forEach(m=>{const gx=L+PW*m.t/secs;x.strokeStyle=m.ok?'#B9FF66':'#FF7A7D';x.lineWidth=m.ok?1:2;x.setLineDash([3,3]);x.beginPath();x.moveTo(gx+.5,0);x.lineTo(gx+.5,H-18);x.stroke();x.setLineDash([])});
+}
+const trCv=$('trace');
+function drawTrace(){
+  if($('pTr').hidden)return;
+  const n=TR.n,len=TR.len,start=(TR.i-len+n)%n;
+  const rows=SIGS.map((s,k)=>({n:s,k,on:k<8?'#7DD3FC':'#B9FF66'}));
+  drawWaves(trCv,rows,n,(r,i)=>{const j=i-(n-len);if(j<0)return 0;return (TR.buf[(start+j)%n]>>r.k)&1},{rh:22});
+}
+$('trClr').addEventListener('click',()=>{TR.len=0;TR.i=0;drawTrace()});
+
+/* ---- graded challenges ---- */
+// test: ev = [time s, signal, value]; checks: {at,y:{Y0:1}} | {from,to,y:{..}} (must hold the whole time) | {from,to,tog:['Y1',min,max]}
+const CH=[
+ {id:'out',lv:'Basics',t:'Light a lamp with a button',
+  g:'The green lamp (Y0) is on only while START (X0) is held.',
+  h:'One NO contact X0 driving coil Y0 is enough.',sol:'LD X0\nOUT Y0',
+  ev:[[0.5,'X0',1],[1.5,'X0',0]],dur:2.2,ck:[{at:0.3,y:{Y0:0}},{at:1,y:{Y0:1}},{at:2,y:{Y0:0}}]},
+ {id:'nc',lv:'Basics',t:'NC contact',
+  g:'The red lamp (Y2) is on, and goes off only while STOP (X1) is held.',
+  h:'Use an NC contact (F6, LDI) on X1.',sol:'LDI X1\nOUT Y2',
+  ev:[[0.5,'X1',1],[1.5,'X1',0]],dur:2.2,ck:[{at:0.3,y:{Y2:1}},{at:1,y:{Y2:0}},{at:2,y:{Y2:1}}]},
+ {id:'andor',lv:'Basics',t:'AND and OR logic',
+  g:'The yellow lamp (Y1) is on when X0 AND X2 are both on. The green lamp (Y0) is on when X0 OR X2 is on.',
+  h:'Contacts in series make AND, contacts in parallel (Shift+F5) make OR. Hold X0 and put a part on the pick point to test.',sol:'LD X0\nAND X2\nOUT Y1\nLD X0\nOR X2\nOUT Y0',
+  ev:[[0.5,'X0',1],[1.5,'X2',1],[2.5,'X0',0],[3.5,'X2',0]],dur:4.3,ck:[{at:0.3,y:{Y0:0,Y1:0}},{at:1,y:{Y0:1,Y1:0}},{at:2,y:{Y0:1,Y1:1}},{at:3,y:{Y0:1,Y1:0}},{at:4,y:{Y0:0,Y1:0}}]},
+ {id:'latch',lv:'Basics',t:'Start/Stop self-holding circuit',
+  g:'Press START (X0) once: the conveyor (Y7) and green lamp (Y0) stay on. Press STOP (X1): both go off and the red lamp (Y2) lights.',
+  h:'Put a contact of the output (or an M relay) in parallel with X0, and an NC X1 in series.',sol:'LD X0\nOR M0\nANI X1\nOUT M0\nLD M0\nOUT Y7\nOUT Y0\nLDI M0\nOUT Y2',
+  ev:[[0.5,'X0',1],[0.7,'X0',0],[2,'X1',1],[2.2,'X1',0],[3,'X0',1],[3.2,'X0',0]],dur:3.8,
+  ck:[{at:0.3,y:{Y7:0,Y2:1}},{from:1,to:1.9,y:{Y7:1,Y0:1,Y2:0}},{at:2.6,y:{Y7:0,Y0:0,Y2:1}},{at:3.6,y:{Y7:1}}]},
+ {id:'setrst',lv:'Basics',t:'SET and RST, STOP wins',
+  g:'Use SET and RST on the conveyor (Y7). If START is pressed while STOP is held, the conveyor must stay off. Y0 shows when Y7 is on.',
+  h:'In a scan the last instruction wins: put RST after SET.',sol:'LD X0\nSET Y7\nLD X1\nRST Y7\nLD Y7\nOUT Y0',
+  ev:[[0.5,'X0',1],[0.7,'X0',0],[2,'X1',1],[2.4,'X0',1],[2.6,'X0',0],[3,'X1',0]],dur:3.6,
+  ck:[{at:1.2,y:{Y7:1,Y0:1}},{from:2.05,to:3.5,y:{Y7:0}}]},
+ {id:'toggle',lv:'Edges',t:'One button on, same button off',
+  g:'Each press of START (X0) toggles the green lamp (Y0): first press on, next press off. Holding the button must not make it flicker.',
+  h:'React to the rising edge only: LDP X0, or ALTP Y0.',sol:'LD X0\nALTP Y0',
+  ev:[[0.5,'X0',1],[0.9,'X0',0],[1.5,'X0',1],[1.9,'X0',0],[2.5,'X0',1],[2.9,'X0',0]],dur:3.4,
+  ck:[{from:0.55,to:1.4,y:{Y0:1}},{from:1.55,to:2.4,y:{Y0:0}},{at:3.2,y:{Y0:1}}]},
+ {id:'ton',lv:'Timers',t:'On-delay timer',
+  g:'After START (X0), the green lamp (Y0) lights 3 s later. STOP (X1) turns it off.',
+  h:'Latch a run relay, then OUT T0 K30 (T0 counts in 100 ms steps) and use contact T0.',sol:'LD X0\nOR M0\nANI X1\nOUT M0\nLD M0\nOUT T0 K30\nLD T0\nOUT Y0',
+  ev:[[0.5,'X0',1],[0.7,'X0',0],[5,'X1',1],[5.2,'X1',0]],dur:5.8,
+  ck:[{from:0.5,to:3.3,y:{Y0:0}},{at:3.7,y:{Y0:1}},{at:5.5,y:{Y0:0}}]},
+ {id:'tof',lv:'Timers',t:'Off-delay: empty the belt',
+  g:'START runs the conveyor (Y7) and the green lamp (Y0). After STOP, the green lamp goes off at once but the conveyor keeps running for 2 s to empty the belt, then stops.',
+  h:'Keep Y7 on with its own contact while a timer, started when the run relay drops, counts 2 s.',sol:'LD X0\nOR M0\nANI X1\nOUT M0\nLD M0\nOUT Y0\nLDI M0\nAND Y7\nOUT T1 K20\nLD M0\nOR Y7\nANI T1\nOUT Y7',
+  ev:[[0.5,'X0',1],[0.7,'X0',0],[2,'X1',1],[2.2,'X1',0]],dur:5,
+  ck:[{at:1.5,y:{Y7:1,Y0:1}},{at:2.5,y:{Y0:0,Y7:1}},{at:3.7,y:{Y7:1}},{from:4.3,to:4.9,y:{Y7:0}}]},
+ {id:'blink',lv:'Timers',t:'Blinking lamp',
+  g:'While the machine runs (START latches, STOP stops), the yellow lamp (Y1) blinks: 0.5 s on, 0.5 s off. Off when stopped.',
+  h:'M8013 is a built-in 1 s clock, or build one from two timers.',sol:'LD X0\nOR M0\nANI X1\nOUT M0\nLD M0\nAND M8013\nOUT Y1',
+  ev:[[0.5,'X0',1],[0.7,'X0',0],[6,'X1',1],[6.2,'X1',0]],dur:7.2,
+  ck:[{from:0,to:0.45,y:{Y1:0}},{from:1,to:5,tog:['Y1',6,10]},{from:6.3,to:7.1,y:{Y1:0}}]},
+ {id:'chase',lv:'Timers',t:'Running lights',
+  g:'After START the lamps light in turn, 1 s each: red (Y2), then yellow (Y1), then green (Y0), then red again, and so on. Only one lamp at a time. STOP turns them all off.',
+  h:'One timer that restarts itself (OUT T2 K30 with ANI T2), and compare its value: LD< T2 K10, and so on.',
+  sol:'LD X0\nOR M0\nANI X1\nOUT M0\nLD M0\nANI T2\nOUT T2 K30\nLD M0\nAND< T2 K10\nOUT Y2\nLD M0\nAND>= T2 K10\nAND< T2 K20\nOUT Y1\nLD M0\nAND>= T2 K20\nOUT Y0',
+  ev:[[0.5,'X0',1],[0.7,'X0',0],[7,'X1',1],[7.2,'X1',0]],dur:7.8,
+  ck:[{at:1,y:{Y2:1,Y1:0,Y0:0}},{at:2,y:{Y2:0,Y1:1,Y0:0}},{at:3,y:{Y2:0,Y1:0,Y0:1}},{at:4,y:{Y2:1,Y1:0,Y0:0}},{at:5,y:{Y2:0,Y1:1,Y0:0}},{at:7.6,y:{Y2:0,Y1:0,Y0:0}}]},
+ {id:'count',lv:'Counters',t:'Count 5 metal parts',
+  g:'Count the pulses of the metal sensor (X3). After the 5th, the yellow lamp (Y1) turns on. STOP (X1) resets the count and the lamp.',
+  h:'OUT C0 K5 counts rising edges; RST C0 clears it.',sol:'LD X3\nOUT C0 K5\nLD C0\nOUT Y1\nLD X1\nRST C0',
+  ev:[[0.5,'X3',1],[0.7,'X3',0],[1,'X3',1],[1.2,'X3',0],[1.5,'X3',1],[1.7,'X3',0],[2,'X3',1],[2.2,'X3',0],[2.5,'X3',1],[2.7,'X3',0],[3.5,'X1',1],[3.7,'X1',0],[4.2,'X3',1],[4.4,'X3',0]],dur:5,
+  ck:[{at:2.4,y:{Y1:0}},{at:2.9,y:{Y1:1}},{at:4,y:{Y1:0}},{at:4.8,y:{Y1:0}}]},
+ {id:'data',lv:'Data',t:'Up and down with a data register',
+  g:'Each press of X0 adds 1 to D0 and each press of X1 subtracts 1. The green lamp (Y0) is on when D0 is 3 or more; the red lamp (Y2) is on when D0 is 0.',
+  h:'Use the pulse forms ADDP or INCP, so a held button adds only once, and compare with LD>= D0 K3.',sol:'LD X0\nADDP D0 K1 D0\nLD X1\nSUBP D0 K1 D0\nLD>= D0 K3\nOUT Y0\nLD= D0 K0\nOUT Y2',
+  ev:[[0.5,'X0',1],[0.7,'X0',0],[1,'X0',1],[1.2,'X0',0],[1.5,'X0',1],[1.7,'X0',0],[2,'X0',1],[2.2,'X0',0],[3,'X1',1],[3.2,'X1',0],[3.5,'X1',1],[3.7,'X1',0],[4,'X1',1],[4.2,'X1',0],[4.5,'X1',1],[4.7,'X1',0]],dur:5,
+  ck:[{at:0.3,y:{Y2:1,Y0:0}},{at:1.3,y:{Y0:0,Y2:0}},{at:1.8,y:{Y0:1,Y2:0}},{at:3.8,y:{Y0:0,Y2:0}},{at:4.9,y:{Y2:1,Y0:0}}]},
+ {id:'alarm',lv:'Timers',t:'Part waiting alarm',
+  g:'If a part waits at the pick point (X2) for more than 4 s, the red lamp (Y2) blinks until the part is taken away.',
+  h:'A timer on X2, then its contact in series with M8013.',sol:'LD X2\nOUT T3 K40\nLD T3\nAND M8013\nOUT Y2',
+  ev:[[0.5,'X2',1],[3,'X2',0],[4,'X2',1],[10,'X2',0]],dur:11,
+  ck:[{from:0,to:7.9,y:{Y2:0}},{from:8.2,to:9.8,tog:['Y2',2,4]},{from:10.2,to:10.9,y:{Y2:0}}]},
+ {id:'feed',lv:'Machine',t:'Pick and place 5 parts',live:'feed',
+  g:'Run the real sequence on the machine: pick each part from the pick point (X2) with Y6 down, Y4 grip, Y5 right, and place it on the conveyor. Place 5 parts with none dropped.',
+  h:'The kit has no cylinder position sensors, so time each step with a timer or SET/RST with timers. Untick “Skip gripper”.',ex:1},
+ {id:'sort',lv:'Machine',t:'Sort metal and plastic',live:'sort',
+  g:'Pick and place parts, then kick metal parts (X3) into the bin with Y3; plastic parts must reach the end of the conveyor. Sort 5 parts with no errors.',
+  h:'Remember that a metal part was seen at X3, wait for it to travel to the kicker, then fire Y3 briefly.',ex:2},
+ {id:'trouble',lv:'Maintenance',t:'Find the fault',live:'fault',
+  g:'Press “Mystery fault” under the machine. Run a working program, watch the machine, the I/O and the timing chart, then choose which fault it is and press Check.',
+  h:'Compare what the PLC outputs (Y lamps in the I/O panel) with what the machine does, and what the sensors report (X) with where the parts really are.'}
+];
+const chDone=new Set((store.get('plcsim.ch.done')||'').split(',').filter(Boolean));
+let chAct=null;
+function chSave(){store.set('plcsim.ch.done',[...chDone].join(','))}
+function chMark(id){if(!chDone.has(id)){chDone.add(id);chSave();renderChList();toast('Challenge passed','ok')}}
+function renderChList(){
+  const ol=$('chList');ol.innerHTML='';
+  CH.forEach((c,i)=>{
+    const li=document.createElement('li');li.className='chi'+(chDone.has(c.id)?' done':'')+(chAct===c?' act':'');
+    li.innerHTML=`<span class="no">${String(i+1).padStart(2,'0')}</span><span class="tt"><b></b><small></small></span><span class="st"></span><button class="go2"></button>`;
+    li.querySelector('b').textContent=c.t;li.querySelector('small').textContent=c.lv;
+    li.querySelector('.st').textContent=chDone.has(c.id)?'Passed':'';
+    const b=li.querySelector('button');b.textContent=chAct===c?'Open':'Start';b.setAttribute('aria-label',`Start challenge ${i+1}: ${c.t}`);
+    b.addEventListener('click',()=>{chOpen(c);if(window.matchMedia('(max-width:44rem)').matches)$('tabProg').click();$('paneProg').scrollIntoView({block:'start'})});
+    ol.appendChild(li);
+  });
+  const n=chDone.size;$('chProg').textContent=`${n} of ${CH.length} passed`;$('chBar').style.transform=`scaleX(${n/CH.length})`;
+}
+function chOpen(c){
+  chAct=c;store.set('plcsim.ch.act',c.id);
+  const i=CH.indexOf(c);
+  $('chal').hidden=false;$('chNo').textContent=`Challenge ${i+1} of ${CH.length}`;$('chTitle').textContent=c.t;$('chGoal').textContent=c.g;
+  $('chHint').hidden=true;$('chHint').textContent='Hint: '+c.h;$('chRes').hidden=true;$('chRes').innerHTML='';
+  $('chSol').hidden=!(c.sol||c.ex!=null);$('chSol').textContent='Load the answer';delete $('chSol').dataset.arm;
+  $('chCheck').textContent=c.live==='fault'?'Start a mystery fault':c.live?'Run on the machine':'Check my program';
+  $('chPrev').disabled=i===0;$('chNext').disabled=i===CH.length-1;
+  if(c.live==='feed'||c.live==='sort'){goal={g:c.g,n:5,t:c.live};base={...sim.stats};lastPass='';$('brief').hidden=false;$('briefGoal').textContent='Machine goal';passUpdate()}
+  else $('brief').hidden=true;   // the exercise brief would compete with the challenge goal
+  renderChList();
+}
+function chClose(){chAct=null;store.set('plcsim.ch.act','');$('chal').hidden=true;renderChList();briefUpdate()}
+$('chClose').addEventListener('click',chClose);
+$('chPrev').addEventListener('click',()=>{const i=CH.indexOf(chAct);if(i>0)chOpen(CH[i-1])});
+$('chNext').addEventListener('click',()=>{const i=CH.indexOf(chAct);if(i<CH.length-1)chOpen(CH[i+1])});
+$('chHintBtn').addEventListener('click',()=>{$('chHint').hidden=!$('chHint').hidden});
+$('chSol').addEventListener('click',()=>{
+  const b=$('chSol'),c=chAct;if(!c)return;
+  if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Replace my Ladder program? Click again';setTimeout(()=>{if(b.dataset.arm){delete b.dataset.arm;b.textContent='Load the answer'}},4000);return}
+  delete b.dataset.arm;b.textContent='Load the answer';
+  setLang('LD');snap();
+  if(c.sol)loadProgram(ilToProgram(c.sol));else{loadProgram(ilToProgram(LAD_EXAMPLES[c.ex].il));if(c.live==='feed')sim.direct=false}
+  $('direct').checked=sim.direct;
+  if(running)startPLC();
+  toast('Answer loaded in Ladder. Ctrl+Z brings your program back','ok');
+});
+// headless test: compile the current program, drive the inputs on a time line, sample the outputs
+function scanWith(inp,dt){
+  if(lang==='LD')return scanLadder(inp,dt,LAD);
+  if(lang==='IL')return scanLadder(inp,dt,ILC);
+  for(const x of IO_X)stRt.mem[x.n]=!!inp[x.n];stRt.scan(plcTime);return IO_Y.map(y=>!!stRt.mem[y.n]);
+}
+function runTest(c){
+  const wasRun=running,keep={plcTime,scanCount};
+  if(!startPLC(true))return {err:'The program does not compile. See the message under the editor'};
+  const n=Math.round(c.dur*1000/SCAN),inp={},rec={};
+  for(const s of SIGS){inp[s]=false;rec[s]=new Uint8Array(n)}
+  const ev=c.ev.map(e=>({i:Math.round(e[0]*1000/SCAN),s:e[1],v:!!e[2]})).sort((a,b)=>a.i-b.i);
+  let k=0,err=null;plcTime=0;
+  try{
+    for(let i=0;i<n;i++){
+      while(k<ev.length&&ev[k].i<=i){inp[ev[k].s]=ev[k].v;k++}
+      const Y=scanWith(inp,SCAN);plcTime+=SCAN;scanCount++;
+      for(let j=0;j<8;j++){rec['X'+j][i]=inp['X'+j]?1:0;rec['Y'+j][i]=Y[j]?1:0}
+    }
+  }catch(e){err='Runtime error: '+(e.message||e)}
+  stopPLC(true);plcTime=keep.plcTime;scanCount=keep.scanCount;lastIn=simInputs();
+  if(wasRun)startPLC(true);
+  if(err)return {err};
+  const at=t=>Math.min(n-1,Math.round(t*1000/SCAN)),onoff=v=>v?'ON':'OFF',res=[];
+  for(const q of c.ck){
+    if(q.tog){const [s,mn,mx]=q.tog;let cnt=0;for(let i=at(q.from)+1;i<=at(q.to);i++)if(rec[s][i]!==rec[s][i-1])cnt++;
+      res.push({ok:cnt>=mn&&cnt<=mx,t:q.from,msg:`${s} changes ${mn} to ${mx} times between ${q.from} s and ${q.to} s`,got:`it changed ${cnt} times`});continue}
+    for(const [s,v] of Object.entries(q.y)){
+      if(q.at!=null){const g=rec[s][at(q.at)];res.push({ok:g===v,t:q.at,msg:`At ${q.at} s ${s} is ${onoff(v)}`,got:`it is ${onoff(g)}`})}
+      else{let bad=-1;for(let i=at(q.from);i<=at(q.to);i++)if(rec[s][i]!==v){bad=i;break}
+        res.push({ok:bad<0,t:bad<0?q.from:bad*SCAN/1000,msg:`${s} stays ${onoff(v)} from ${q.from} s to ${q.to} s`,got:bad<0?'':`it was ${onoff(!v)} at ${(bad*SCAN/1000).toFixed(2)} s`})}
+    }
+  }
+  return {res,rec,n};
+}
+$('chCheck').addEventListener('click',()=>{
+  const c=chAct;if(!c)return;
+  if(c.live==='fault'){startMystery();$('machPanel').scrollIntoView({block:'start'});return}
+  if(c.live){if(!running)startPLC();$('auto').checked=sim.auto=true;if(c.live==='feed'||c.live==='sort'){sim.direct=false;$('direct').checked=false}
+    goal={g:c.g,n:5,t:c.live};base={...sim.stats};lastPass='';$('brief').hidden=false;passUpdate();$('machPanel').scrollIntoView({block:'start'});return}
+  if(source==='bridge'){toast('Disconnect the Bridge to check a program in the page','warn');return}
+  const r=runTest(c),box=$('chRes');box.hidden=false;box.innerHTML='';
+  if(!running)setConsole('info','The checker ran your program on its own test inputs. The PLC is in STOP');
+  if(r.err){box.className='chres fail';box.textContent=r.err;return}
+  const pass=r.res.every(x=>x.ok),sig=[...new Set([...c.ev.map(e=>e[1]),...c.ck.flatMap(q=>q.tog?[q.tog[0]]:Object.keys(q.y))])].sort();
+  box.className='chres '+(pass?'pass':'fail');
+  const h=document.createElement('p');h.className='sum';h.textContent=pass?`Passed: all ${r.res.length} checks are correct`:`${r.res.filter(x=>!x.ok).length} of ${r.res.length} checks failed. Fix the program and check again`;box.appendChild(h);
+  const ul=document.createElement('ul');
+  for(const x of r.res){const li=document.createElement('li');li.className=x.ok?'ok':'bad';li.textContent=(x.ok?'Correct: ':'Wrong: ')+x.msg+(x.ok?'':', but '+x.got);ul.appendChild(li)}
+  box.appendChild(ul);
+  const cap=document.createElement('p');cap.className='cap';cap.textContent=`Test timeline with ${lang}. Inputs were driven by the checker; dashed lines mark the checks`;box.appendChild(cap);
+  const cv=document.createElement('canvas');cv.className='chwave';cv.setAttribute('role','img');cv.setAttribute('aria-label','Timing chart of the test: '+sig.join(', '));box.appendChild(cv);
+  requestAnimationFrame(()=>drawWaves(cv,sig.map(s=>({n:s,on:s[0]==='X'?'#7DD3FC':'#B9FF66'})),r.n,(row,i)=>r.rec[row.n][i],{t0:0,marks:r.res.map(x=>({t:x.t,ok:x.ok})),rh:24}));
+  if(pass)chMark(c.id);
+});
+// keep the exercise brief hidden while a test challenge is open
+const _briefUpdate=briefUpdate;
+briefUpdate=function(){_briefUpdate();if(chAct&&chAct.live!=='feed'&&chAct.live!=='sort')$('brief').hidden=true};
+// live machine goals report back here
+const _passUpdate=passUpdate;
+passUpdate=function(){_passUpdate();if(chAct&&(chAct.live==='feed'||chAct.live==='sort')&&$('briefPass').classList.contains('pass'))chMark(chAct.id)};
+
+/* ---- faults and the mystery fault ---- */
+const FAULTS=[['x2on','X2 part sensor stuck ON'],['x2off','X2 part sensor dead (always OFF)'],['x3off','X3 metal sensor dead'],['x1wire','STOP button wire broken'],
+  ['y3stuck','Y3 kicker valve stuck'],['y4weak','Y4 gripper loses its grip'],['y5air','Y5 left-right cylinder has no air'],['y6slow','Y6 up-down cylinder too slow'],['y7trip','Conveyor motor tripped']];
+{const fs=$('fault'),gs=$('guess');for(const [v,t] of FAULTS){fs.add(new Option(t,v));gs.add(new Option(t,v))}}
+let mystery=null,tries=0;
+function faultNote(t,cls){const n=$('faultNote');n.textContent=t;n.className='fnote '+(cls||'')}
+$('fault').addEventListener('change',e=>{if(mystery)return;sim.fault=e.target.value;faultNote(sim.fault?'Fault active. The program still sees and drives the same I/O':'')});
+function startMystery(){
+  mystery=FAULTS[Math.floor(Math.random()*FAULTS.length)][0];tries=0;sim.fault=mystery;
+  const fs=$('fault');fs.disabled=true;if(![...fs.options].some(o=>o.value==='?'))fs.add(new Option('Hidden','?'));fs.value='?';
+  $('mysteryBox').hidden=false;$('guess').value='';$('mystery').textContent='Give up';
+  faultNote('A hidden fault is active. Run a program, watch, then choose the fault');
+}
+function endMystery(msg,cls){
+  sim.fault='';mystery=null;const fs=$('fault');fs.disabled=false;const h=[...fs.options].find(o=>o.value==='?');if(h)h.remove();fs.value='';
+  $('mysteryBox').hidden=true;$('mystery').textContent='Mystery fault';faultNote(msg,cls);
+}
+$('mystery').addEventListener('click',()=>{if(mystery){const f=FAULTS.find(f=>f[0]===mystery)[1];endMystery('The fault was: '+f,'bad')}else startMystery()});
+$('guessBtn').addEventListener('click',()=>{
+  const g=$('guess').value;if(!g){faultNote('Choose a fault first','bad');return}
+  tries++;
+  if(g===mystery){const f=FAULTS.find(f=>f[0]===mystery)[1];endMystery(`Correct: ${f}${tries>1?` (after ${tries} tries)`:''}. The machine is repaired`,'ok');chMark('trouble')}
+  else faultNote('Not this one. Look again at what X and Y do compared with the machine','bad');
+});
+
+/* ---- timing chart / monitor tabs (I/O, Monitor, Trace) ---- */
+const IOTABS=[['io','tIO','pIO'],['mon','tMon','pMon'],['tr','tTr','pTr']];
+setIoTab=function(t){
+  if(!IOTABS.some(x=>x[0]===t))t='io';
+  for(const [k,tb,pn] of IOTABS){const on=k===t;$(tb).setAttribute('aria-selected',on);$(tb).tabIndex=on?0:-1;$(pn).hidden=!on}
+  $('ioHint').hidden=t!=='io';store.set('plcsim.iotab',t);
+  if(t==='mon')renderWatch(true);if(t==='tr')requestAnimationFrame(drawTrace);
+};
+$('tTr').addEventListener('click',()=>setIoTab('tr'));
+{const tl=$('tIO').parentElement,nt=tl.cloneNode(true);tl.replaceWith(nt);   // replace the two-tab key handler
+  for(const [k,tb] of IOTABS)$(tb).addEventListener('click',()=>setIoTab(k));
+  nt.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const i=IOTABS.findIndex(x=>$(x[1]).getAttribute('aria-selected')==='true');const j=(i+(e.key==='ArrowRight'?1:IOTABS.length-1))%IOTABS.length;setIoTab(IOTABS[j][0]);$(IOTABS[j][1]).focus()})}
+setIoTab(store.get('plcsim.iotab')||'io');
+
+/* ---- project file: all five programs in one JSON file ---- */
+$('projSave').addEventListener('click',()=>{
+  const o={app:'PLC Training',v:1,saved:new Date().toISOString(),lang,LD:P,IL:{d:ilDia.value,t:ilEd.value},ST:ed.value,SFC,FBD};
+  const d=new Date(),stamp=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  saveFile(`plc-project-${stamp}.json`,JSON.stringify(o,null,1));
+});
+$('projOpen').addEventListener('click',()=>$('projIn').click());
+$('projIn').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(f.size>4*1024*1024){toast(`${f.name} is larger than 4 MB`,'bad');return}
+  let o;try{o=JSON.parse(await f.text())}catch(_){toast(`${f.name} is not a PLC Training project file`,'bad');return}
+  if(!o||o.app!=='PLC Training'){toast(`${f.name} is not a PLC Training project file`,'bad');return}
+  const wasRun=running;if(running)stopPLC(true);
+  const got=[];
+  if(o.LD&&validProgram(o.LD)){setLang('LD');snap();loadProgram(o.LD);got.push('LD')}
+  if(o.IL&&typeof o.IL.t==='string'){ilEd.value=o.IL.t;if(['mel','stl','ab'].includes(o.IL.d))ilDia.value=o.IL.d;ilSave();got.push('IL')}
+  if(typeof o.ST==='string'){ed.value=o.ST;afterST();got.push('ST')}
+  if(o.SFC&&validSfc(o.SFC)){SFC=o.SFC;sfcSel=null;sfcSave();renderSfc();renderSfcInsp();got.push('SFC')}
+  if(o.FBD&&validFbd(o.FBD)){FBD=o.FBD;fbdSel=null;fbdSave();renderFbd();got.push('FBD')}
+  if(LANGS.includes(o.lang))setLang(o.lang);
+  if(wasRun)startPLC();
+  toast(got.length?`Opened ${f.name}: ${got.join(', ')}`:`${f.name} has no program this page can read`,got.length?'ok':'bad');
+});
+
+/* ---- quiz ---- */
+const QZ=[
+ ['What does a PLC do in one scan?',['Reads the inputs, runs the program from top to bottom, then writes the outputs','Runs only the rungs whose inputs changed','Writes the outputs first, then reads the inputs','Waits for an input to change before doing anything'],0,'A scan is: read inputs, execute every rung in order, update outputs, repeat (here every 10 ms).'],
+ ['An NC contact (LDI X1) in Ladder passes power when…',['X1 is OFF','X1 is ON','X1 changes from OFF to ON','Always'],0,'NC = normally closed: the contact is closed while the device is OFF.'],
+ ['On an FX PLC, which input comes after X7?',['X10','X8','X9','Y0'],0,'X and Y are numbered in octal on Mitsubishi FX: X0 to X7, then X10.'],
+ ['Why does a Start/Stop circuit put a contact of the output in parallel with START?',['So the output stays on after START is released (self-holding)','To make the output switch faster','So STOP works without wiring','It is needed for the timer'],0,'The parallel contact holds the coil on: this is the self-holding (latching) circuit.'],
+ ['OUT T0 K30 on an FX PLC with T0 makes a delay of…',['3 s','30 s','0.3 s','30 ms'],0,'T0 to T199 count in 100 ms steps, so K30 is 3.0 s.'],
+ ['SET Y7 and RST Y7 are both true in the same scan. RST comes after SET. Y7 is…',['OFF','ON','Blinking','Unchanged from the last scan'],0,'Instructions run in order and the last one written wins, so RST after SET gives OFF.'],
+ ['Why should a real STOP button be wired as a normally closed contact?',['A broken wire then stops the machine instead of disabling STOP','NC buttons are cheaper','The PLC cannot read NO buttons','It makes the program shorter'],0,'Fail-safe: with an NC STOP, a cut wire reads the same as pressing STOP. Try the “STOP button wire broken” fault.'],
+ ['LDP X3 is true…',['For one scan when X3 turns ON','As long as X3 is ON','For one scan when X3 turns OFF','When X3 has been ON for 1 s'],0,'LDP is the rising-edge (pulse) contact. LDF is the falling edge.'],
+ ['OUT C0 K5 counts…',['Each OFF to ON change of its input, up to 5','Every scan while its input is ON','Seconds while its input is ON','Only when RST C0 is ON'],0,'A counter adds 1 on each rising edge of its input and turns ON at the set value.'],
+ ['Which special relay gives a 1 s clock (0.5 s ON, 0.5 s OFF) on an FX PLC?',['M8013','M8000','M8002','M8012'],0,'M8000 is ON in RUN, M8002 is ON for the first scan only, M8012 is a 0.1 s clock and M8013 is 1 s.'],
+ ['The program turns Y5 ON, the Y5 LED is lit, but the cylinder does not move. The most likely cause is…',['Air or pneumatics (no air, valve or tubing)','The PLC program','The X2 sensor','The HMI'],0,'If the output is ON, the PLC has done its job. Check the valve, the air supply and the tubing next.'],
+ ['In IEC 61131-3, which language is a list of steps and transitions?',['SFC','FBD','ST','IL'],0,'Sequential Function Chart: steps with actions, joined by transitions with conditions.'],
+ ['A sensor marked NPN output switches…',['The 0 V side: it sinks current from the PLC input','The +24 V side: it sources current','AC 220 V','Nothing until it is calibrated'],0,'NPN sensors sink to 0 V; wire them to a sink-type input (FX3U-16MT/ES inputs can be set to sink or source).'],
+ ['TON with PT := T#2S. IN goes TRUE for 1 s, then FALSE. Q is…',['Never TRUE','TRUE after 2 s','TRUE for 1 s','TRUE until reset'],0,'TON needs IN to stay TRUE for the whole preset time; releasing IN resets it.']
+];
+function renderQuiz(){
+  const f=$('quizF');f.innerHTML='';
+  QZ.forEach(([q,opts,ans,why],i)=>{
+    // shuffle the options in a fixed way per question so the right answer is not always first
+    const order=opts.map((_,k)=>k).sort((a,b)=>((a*7+i*3)%5)-((b*7+i*3)%5));
+    const fs=document.createElement('fieldset');fs.className='qz';
+    const lg=document.createElement('legend');lg.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span>`;lg.append(q);fs.appendChild(lg);
+    for(const k of order){const l=document.createElement('label');const r=document.createElement('input');r.type='radio';r.name='q'+i;r.value=k;l.append(r,' '+opts[k]);fs.appendChild(l)}
+    const ex=document.createElement('p');ex.className='why';ex.hidden=true;ex.dataset.why=why;fs.appendChild(ex);
+    f.appendChild(fs);
+  });
+  const best=+store.get('plcsim.quiz.best')||0;$('quizBest').textContent=best?`Best score ${best} of ${QZ.length}`:'';
+}
+$('quizCheck').addEventListener('click',()=>{
+  let sc=0,left=0;
+  QZ.forEach(([,,ans],i)=>{
+    const fs=$('quizF').children[i],r=fs.querySelector('input:checked'),ex=fs.querySelector('.why');
+    fs.classList.remove('ok','bad');
+    if(!r){left++;ex.hidden=true;return}
+    const ok=+r.value===ans;if(ok)sc++;fs.classList.add(ok?'ok':'bad');
+    ex.hidden=false;ex.textContent=(ok?'Correct. ':'Not quite. ')+ex.dataset.why;
+  });
+  const best=Math.max(sc,+store.get('plcsim.quiz.best')||0);store.set('plcsim.quiz.best',best);
+  $('quizScore').textContent=`Score ${sc} of ${QZ.length}`+(left?`, ${left} not answered`:'');$('quizBest').textContent=`Best score ${best} of ${QZ.length}`;
+});
+$('quizReset').addEventListener('click',()=>{renderQuiz();$('quizScore').textContent=''});
+
+/* ---- boot ---- */
+renderChList();renderQuiz();
+setTimeout(()=>{const a=CH.find(c=>c.id===store.get('plcsim.ch.act'));if(a)chOpen(a)},0);
+exSel.addEventListener('change',()=>{if(chAct&&chAct.live!=='feed'&&chAct.live!=='sort')return;if(chAct)chClose()});
+let trN=0;const _uiX=uiExtra;
+uiExtra=function(){_uiX();if(++trN%4===0)drawTrace();syncPauseUI()};
 /* ================= Main loop ================= */
 let last=performance.now(),acc=0,fN=0;
 function frame(t){
   acc+=Math.min(50,t-last);last=t;
-  while(acc>=SCAN){acc-=SCAN;tick(SCAN)}
+  if(paused&&running){acc=0;while(stepReq>0){stepReq--;tick(SCAN)}}
+  else while(acc>=SCAN){acc-=SCAN;tick(SCAN)}
   if(V3.on)draw3D();else draw();
   updateUI();uiExtra();fN++;
   if(fN%8===0)renderWatch(false);

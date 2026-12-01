@@ -8,11 +8,20 @@ Open `plc-training-kit-sim.html` in a browser, or use GitHub Pages (`index.html`
 
 | Tab | Language | Notes |
 |---|---|---|
-| LD | Ladder Diagram | GX Works2-style editing: F5 contact, Shift+F5 parallel, F7 coil, F8 instruction; live monitor while running |
+| LD | Ladder Diagram | GX Works2-style editing: F5 contact, Shift+F5 parallel, F7 coil, F8 instruction (SET RST PLS PLF ALT MOV INC DEC ADD SUB MUL DIV ZRST, compares); live monitor while running |
 | IL | Instruction List | MELSEC IL, Siemens STL and Allen-Bradley rung text; open as Ladder or export to CSV |
 | ST | Structured Text | CODESYS style; I/O as `X0` or `%IX0.0` |
 | SFC | Sequential Function Chart | Steps and transitions, N/S/R actions, step time in conditions such as `Check.T >= T#2S` |
 | FBD | Function Block Diagram | Drag AND, OR, NOT, SR, RS, TON, TOF, TP, CTU and comparators, then wire them |
+
+## Training tools
+
+- **16 graded challenges**, from a single contact to finding a fault: contacts, self-holding, SET/RST, edges, on- and off-delay timers, blinking, running lights, counters, data registers, an alarm, two machine sequences and a troubleshooting task. Write the answer in any of the five languages; the checker drives the inputs on a fixed time line, grades each expected output and draws the test as a timing chart. Progress is kept in the browser.
+- **Pause and Step**: freeze the scan and the machine, then run one 10 ms scan at a time.
+- **Trace**: a timing chart of X0–X7 and Y0–Y7 over the last 10 s, beside the machine.
+- **Faults**: stuck or dead sensors, a broken STOP wire, a cylinder without air, a slow cylinder, a gripper that drops parts, a tripped conveyor. *Mystery fault* hides which one is active for troubleshooting practice.
+- **Reference** of every instruction, device and special relay, and a 14-question **quiz** with explanations.
+- **Save project / Open project** keeps all five programs in one JSON file.
 
 ## Training kit I/O
 
